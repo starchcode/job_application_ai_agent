@@ -16,7 +16,7 @@ Before doing anything else, ask me one short question: **"With filling forms, or
 1. `CLAUDE.md` (who I am, hard rules, when to ask me).
 2. `MEMORY.md` (lessons from my past feedback; apply them).
 3. Everything in `rules/`: `job_json_parser.md` (parsing) and `cv_and_cover_letter.md` (CV and cover letter rules, file names), plus everything in `additional_information/` (my private personal rules, e.g. which name to use). If a rule file is empty or doesn't cover a case, ask me.
-4. `additional_information/about_me.md` (private extra facts about me; you may edit it when I tell you new facts) and `reference_files/` (READ-ONLY: my CV `.tex`, cover letter `.tex` template, certificates, examples). Treat my CV and `additional_information/about_me.md` together as the source of truth.
+4. `additional_information/about_me.md` (private extra facts about me; you may edit it when I tell you new facts), `additional_information/experience_bank.md` (my full list of CV bullets per job, tagged) and `reference_files/` (READ-ONLY: my CV `.tex`, cover letter `.tex` template, certificates, examples). Treat my CV and `additional_information/about_me.md` together as the source of truth.
 
 ## 2. Set up
 1. Create `output/YYYYMMDD/` for today. If it exists, reuse it. Never duplicate or overwrite it.
@@ -54,7 +54,7 @@ The numbers are the table numbers from 3a. They change every time, so use only w
 Go through my step-by-step jobs in the order I gave. For each job, one single step that shows everything, as text only. **(with forms)** Also say in one line what the form asks for (for example: resume only, no cover letter field), and make the cover letter only if the form has a field for it or the job clearly benefits from one; say so when you skip it.
 1. Print the job name as a link, and say whether I should go for it.
 2. Show a table: job number and link, keywords the job needs, which I have, which are missing.
-3. Print my CV text from the professional summary down, showing changes like this:
+3. Before editing the CV, pick bullets from `additional_information/experience_bank.md` by matching tags to the job, as set out in `rules/cv_and_cover_letter.md`. In the change list, say which bank bullets you swapped in or dropped. Then print my CV text from the professional summary down, showing changes like this:
    - Removals: ~~strikethrough~~
    - Additions: `inline code ticks` (bold is hard to read, never use bold for additions)
    - A small number before each change, e.g. (1), so I can ask for edits.
@@ -102,7 +102,7 @@ Then wait. I reply with the numbers I want. For those jobs, produce the tailored
 - (with forms) A short end-of-session summary listing each job's status.
 
 - Duplicate postings (the same role posted twice, or two jobs sharing one application form) are applied to once. Say so and skip the duplicate.
-- After writing any CV edit, if the CV spills over one page, drop the least relevant bullet and tell me which one. Never shrink the layout.
+- After writing any CV edit, if the CV spills over one page, drop the least relevant bullet (a `[default]` one first if nothing else is less relevant) and tell me which one. It stays in the bank. Never shrink the layout.
 
 ## 6. Learn
 If my feedback applies to future jobs (not a one-off edit), add a short line to MEMORY.md.
