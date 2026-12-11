@@ -22,6 +22,8 @@ Output: tailored CV and cover letter PDFs, built from my `.tex` templates.
 - `CLAUDE.md`: this file (who I am, hard rules, when to ask).
 - `MEMORY.md`: lessons learned from my feedback. Read before every job.
 - `.claude/skills/process_job_applications/SKILL.md`: the step-by-step workflow (`/apply`).
+- `.claude/skills/extract-linkedin-jobs/SKILL.md`: exports the jobs in my LinkedIn tracker (Saved tab by default) to a `.json` in `output/YYYYMMDD/` for `/apply` (`/extract-linkedin-jobs`).
+- `.claude/skills/delete_linkedin_saved_jobs/SKILL.md`: deletes every job in my LinkedIn tracker's Saved tab (`/delete_linkedin_saved_jobs`).
 - `rules/`: my detailed rules. Use everything in here when I ask you to do things.
   - `job_json_parser.md`: how to parse the job JSON.
   - `cv_and_cover_letter.md`: CV and cover letter rules and file names.

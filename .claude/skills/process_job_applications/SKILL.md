@@ -104,5 +104,8 @@ Then wait. I reply with the numbers I want. For those jobs, produce the tailored
 - Duplicate postings (the same role posted twice, or two jobs sharing one application form) are applied to once. Say so and skip the duplicate.
 - After writing any CV edit, if the CV spills over one page, drop the least relevant bullet (a `[default]` one first if nothing else is less relevant) and tell me which one. It stays in the bank. Never shrink the layout.
 
+## Asking me questions
+Always ask questions as a short numbered list (1, 2, 3 ...), one line each, with multiple-choice options or a suggested answer where possible, so I can reply by number. Never put questions inside long paragraphs. Keep status messages short.
+
 ## 6. Learn
 If my feedback applies to future jobs (not a one-off edit), add a short line to MEMORY.md.
