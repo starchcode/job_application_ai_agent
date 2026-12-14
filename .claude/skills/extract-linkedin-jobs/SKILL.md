@@ -15,13 +15,23 @@ Usage: I call `/extract-linkedin-jobs`. I have `https://www.linkedin.com/jobs-tr
 - **Never close or navigate my own tracker tab.** If the session cannot see it, open your own tab on the tracker URL (`tabs_context_mcp` with `createIfEmpty: true`), use a second tab for the job pages, and close the job tab when finished. Leave the tracker tab open.
 - If a page is a login or checkpoint page, stop and ask me to sign in. Never enter credentials.
 
+## 2b. Pacing: go slowly, with random waits
+Work slowly so LinkedIn does not flag the account for automated activity.
+- Between tracker page clicks (Page 2, Page 3, Next): wait a random 3 to 6 s.
+- Between job pages: wait a random 4 to 10 s after each `navigate` before the next one, not a fixed 3 s (for example 5.3, 8.7, 4.6). Never use the same value twice in a row, and never a round number every time.
+- At most 3 jobs per `browser_batch`.
+- After every 20 jobs: take a short break of a random 10 to 20 s. The `wait` action allows at most 10 s, so chain two `wait` steps of different lengths.
+- Never retry a failed page load at once. Wait at least 20 s first.
+- If LinkedIn shows a warning, a checkpoint, a CAPTCHA, a "too many requests" message or an error page, stop at once, save the part files so far, and tell me. Do not continue or try to get around it.
+- A long run is fine. Tell me at the start roughly how long it will take (about 10 to 15 s per job, plus breaks).
+
 ## 3. Collect the job links
 1. In the tracker tab, note the count on the chosen tab (e.g. "Saved · 34").
 2. Collect `a[href*="/jobs/view/"]` links with `javascript_tool` (strip the query string). The list is paginated (about 10 per page): scroll down, click `Page 2`, `Page 3`, `Next` and so on until the collected total equals the tab count. Keep clicking by page number buttons through JS; combine pages into a set of job ids.
 3. Do not stop at page 1. If the total does not match the tab count, say so.
 
 ## 4. Read each job
-- For each job: `navigate` to `https://www.linkedin.com/jobs/view/<id>/`, `wait` 3 s, then `get_page_text`. Put 3 to 4 jobs in one `browser_batch` call (navigate, wait, get_page_text, repeat). Large batch outputs are saved to a file; post-process those with a small python script (cut from "About the job" to "… more" / "Set alert for similar jobs", and the "About the company" block) so only the relevant text is read.
+- For each job: `navigate` to `https://www.linkedin.com/jobs/view/<id>/`, wait (random, see 2b), then `get_page_text`. Put at most 3 jobs in one `browser_batch` call (navigate, waits, get_page_text, repeat). Large batch outputs are saved to a file; post-process those with a small python script (cut from "About the job" to "… more" / "Set alert for similar jobs", and the "About the company" block) so only the relevant text is read.
 - Do NOT try to fetch job HTML with `fetch()` or iframes (the page is client-rendered and iframes are throttled). Do NOT post data to localhost from the page (LinkedIn's CSP blocks it). `javascript_tool` output is capped at about 700 characters, so use it only for links and small values.
 - From the header take: company, job title, location line, work mode (On-site / Hybrid / Remote), type (Full-time / Contract), salary if shown.
 

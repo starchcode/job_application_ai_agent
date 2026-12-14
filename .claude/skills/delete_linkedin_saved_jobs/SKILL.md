@@ -26,10 +26,19 @@ One round:
 1. Click the **Select all** checkbox at the top left of the list (left of the "Jobs" header). Every row ticks and the bar changes to "N selected · Unsave · Archive · Delete".
 2. Click **Delete** in that bar.
 3. A dialog titled "Delete N jobs" appears. Click its blue **Delete** button.
-4. Wait about 3 s. A "N jobs deleted" toast appears and the next 10 jobs load.
+4. Wait for the "N jobs deleted" toast and the next 10 jobs to load (see pacing below).
+
+### Pacing: go slowly, with random waits
+Work slowly so LinkedIn does not flag the account for automated activity.
+- Between clicks inside a round: wait a random 2 to 5 s (for example 2.7, 4.1, 3.3). Never use the same value twice in a row, and never a round number every time.
+- Between rounds: wait a random 15 to 45 s. The `wait` action allows at most 10 s, so chain several `wait` steps of different lengths (for example 8 + 9.5 + 6.2).
+- After every 3 rounds: take a longer break of a random 60 to 120 s.
+- At most 1 round per `browser_batch`, so each round ends with a check.
+- Never retry a failed click at once. Wait at least 20 s first.
+- If LinkedIn shows a warning, a checkpoint, a CAPTCHA, a "too many requests" message or an error toast, stop at once and tell me. Do not continue or try to get around it.
 
 - Do the first round step by step with a screenshot after each click, to learn the button positions at the current window size. Before confirming, check that the dialog says "Delete N jobs" and that the page is still on Saved.
-- After that, batch 3 to 4 rounds per `browser_batch` (clicks plus short waits), then zoom on the pill row to read the new Saved count.
+- After that, do one round per `browser_batch` (clicks plus the random waits above), then zoom on the pill row to read the new Saved count.
 - When fewer than 10 jobs are left, take a screenshot before confirming, because the dialog may move.
 - Repeat until the list shows "No jobs here".
 
