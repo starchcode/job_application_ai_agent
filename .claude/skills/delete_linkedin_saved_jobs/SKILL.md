@@ -28,17 +28,17 @@ One round:
 3. A dialog titled "Delete N jobs" appears. Click its blue **Delete** button.
 4. Wait for the "N jobs deleted" toast and the next 10 jobs to load (see pacing below).
 
-### Pacing: go slowly, with random waits
-Work slowly so LinkedIn does not flag the account for automated activity.
-- Between clicks inside a round: wait a random 2 to 5 s (for example 2.7, 4.1, 3.3). Never use the same value twice in a row, and never a round number every time.
-- Between rounds: wait a random 15 to 45 s. The `wait` action allows at most 10 s, so chain several `wait` steps of different lengths (for example 8 + 9.5 + 6.2).
-- After every 3 rounds: take a longer break of a random 60 to 120 s.
-- At most 1 round per `browser_batch`, so each round ends with a check.
+### Pacing: quick, with random waits (set on 2026-12-15)
+Each page takes 3 to 6 s, then a 3 to 6 s pause before the next page. 10 pages take about 1 to 2 minutes.
+- Between clicks inside a round: wait a random 0.8 to 1.8 s (for example 1.1, 1.6, 0.9), so the whole round takes 3 to 6 s including the page load. Never use the same value twice in a row, and never a round number every time.
+- Between rounds: wait a random 3 to 6 s (for example 3.4, 5.2, 4.7). No longer breaks.
+- Up to 3 rounds per `browser_batch`, to cut tool round trips. End each batch with a zoom on the pill row to read the Saved count.
 - Never retry a failed click at once. Wait at least 20 s first.
 - If LinkedIn shows a warning, a checkpoint, a CAPTCHA, a "too many requests" message or an error toast, stop at once and tell me. Do not continue or try to get around it.
 
 - Do the first round step by step with a screenshot after each click, to learn the button positions at the current window size. Before confirming, check that the dialog says "Delete N jobs" and that the page is still on Saved.
-- After that, do one round per `browser_batch` (clicks plus the random waits above), then zoom on the pill row to read the new Saved count.
+- After that, batch rounds as above. Zoom on the dialog before each confirm click inside a batch, so its text is on record.
+- If the Saved count did not go down by 10 per round in a batch, stop and check before continuing.
 - When fewer than 10 jobs are left, take a screenshot before confirming, because the dialog may move.
 - Repeat until the list shows "No jobs here".
 
