@@ -72,6 +72,7 @@ After 3d, ask me: **"Do I go ahead and fill the forms?"** Only on my yes:
 3. Stop before the final Submit on every form. Never apply for me.
 4. When done, tell me you are done with a short summary listing each job and its status, what is left for me, and any change you made to approved text (for example a dropped bullet to keep the CV on one page).
 5. I finish leftovers, submit and close the tabs myself.
+6. **Answers file.** For every job where you typed answers into the form's written text boxes (not the cover letter box, and not plain yes/no, number or dropdown answers), make an answers PDF so I can prepare for interviews. Make it once the answers are final, ideally after I confirm I applied. Name it like the CV: `YYYYMMDD_COMPANY_JOBTITLE_answers_<suffix>.pdf`, in the same folder as that job's CV (`output/YYYYMMDD/` or `batch/`). Contents: company, job title, date applied, where (form site), then each written question word for word with the exact answer as typed. End with a short list of the other answers chosen on the form (checkboxes, radios, salary, notice). Build it from the cover letter template's look (scratch copy, Tectonic). It can run over one page. If a job had no written text boxes, make no answers file.
 
 ### 3e. Batch jobs
 **(without forms)** After 3d, show a table of the batch jobs I listed, with clickable links:
@@ -86,12 +87,13 @@ Then wait. I reply with the numbers I want. For those jobs, produce the tailored
 2. I reply with the numbers I want. Close the tabs you opened for the jobs I did not pick. If I pick none, close them all.
 3. For the picked jobs, produce the CV and cover letter PDFs in `output/YYYYMMDD/batch/` with no step-by-step review (check each form first and make a cover letter only if it is needed), then fill the forms and upload the files as in 3d-2. If a site needs sign-up, tell me and wait.
 4. Give the same end summary. I submit myself.
+5. Make the answers PDF for each batch job with written text-box answers, as in 3d-2 step 6, in `output/YYYYMMDD/batch/`.
 
 ## 4. Producing files
 - Copy the `.tex` templates from `reference_files/` and the project `fonts/` folder into a temp or scratch folder. Edit and compile there. Never edit `reference_files/`.
 - Compile with Tectonic (`tectonic file.tex`), which uses the XeTeX engine the templates were made for. Tectonic cannot find Montserrat italics under the name `montserrat`, so in the temp copy only: copy `fonts/montserrat-*.ttf` to `fonts/mont-*.ttf` and replace `{montserrat}[` with `{mont}[` in the `.tex`. This does not change the look.
 - After compiling, confirm the CV is exactly one page and the cover letter fits one page.
-- Put only the finished PDFs in today's `output/YYYYMMDD/` folder (batch jobs in `output/YYYYMMDD/batch/`), named as in `rules/cv_and_cover_letter.md`. No `.tex` files in `output/`.
+- Put only the finished PDFs in today's `output/YYYYMMDD/` folder (batch jobs in `output/YYYYMMDD/batch/`), named as in `rules/cv_and_cover_letter.md`, plus any answers PDFs (`YYYYMMDD_COMPANY_JOBTITLE_answers_<suffix>.pdf`, see 3d-2 step 6). No `.tex` files in `output/`.
 - Before showing me a file: check it follows `rules/cv_and_cover_letter.md` and `MEMORY.md`.
 
 ## 5. What a good result looks like
